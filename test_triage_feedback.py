@@ -24,6 +24,15 @@ class FeedbackTableTest(unittest.TestCase):
         self.assertIn("a bulb for Improvement", table)
         self.assertIn("A reply or reaction only records feedback.", table)
         self.assertIn("It never files a ticket or changes a test.", table)
+        self.assertLess(
+            table.index("There are no buttons"),
+            table.index("For additional notes you can add here for each test case."),
+        )
+        self.assertLess(
+            table.index("For additional notes you can add here for each test case."),
+            table.index("| Choice | What it means | How to respond |"),
+        )
+        self.assertIn("name the test case and add any free-form note", table)
         self.assertIn("| Choice | What it means | How to respond |", table)
         self.assertIn("| Confirm |", table)
         self.assertIn("| Wrong cause |", table)

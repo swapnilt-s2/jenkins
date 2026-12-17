@@ -51,15 +51,10 @@ PROMPT = (
     "Triage every failure yourself before filing, fixing, quarantining, or closing."
 )
 
-_REPLY_ALIASES = {
-    "confirm": "confirm",
-    "wrong cause": "wrong_cause",
-    "wrong_cause": "wrong_cause",
-    "missing evidence": "missing_evidence",
-    "missing_evidence": "missing_evidence",
-    "improvement": "improvement",
-    "improvement suggestion": "improvement",
-}
+NOTE = (
+    "For additional notes you can add here for each test case. "
+    "In your reply or reaction, name the test case and add any free-form note you want attached to it."
+)
 
 _REACTION_ALIASES = {
     "white_check_mark": "confirm",
@@ -75,6 +70,8 @@ def feedback_table() -> str:
     """Direct prompt plus the three reply choices."""
     rows = [
         PROMPT,
+        "",
+        NOTE,
         "",
         "| Choice | What it means | How to respond |",
         "| --- | --- | --- |",
@@ -131,15 +128,41 @@ def _parse(response: str, kind: str) -> str:
     if kind == "reaction":
         key = key.strip(":")
         feedback = _REACTION_ALIASES.get(key)
+        if feedback is None:
+            feedback = _choice_prefix(key, _REACTION_PREFIXES)
     else:
         key = re.sub(r"\s+", " ", key).strip("`*_")
-        if key.startswith("improvement ") or key.startswith("improvement:"):
-            feedback = "improvement"
-        else:
-            feedback = _REPLY_ALIASES.get(key)
+        feedback = _choice_prefix(key, _REPLY_PREFIXES)
     if feedback is None:
         raise ValueError(f"unknown {kind} {response!r}")
     return feedback
+
+
+_REPLY_PREFIXES = (
+    ("improvement suggestion", "improvement"),
+    ("improvement", "improvement"),
+    ("missing evidence", "missing_evidence"),
+    ("missing_evidence", "missing_evidence"),
+    ("wrong cause", "wrong_cause"),
+    ("wrong_cause", "wrong_cause"),
+    ("confirm", "confirm"),
+)
+
+_REACTION_PREFIXES = (
+    ("white_check_mark", "confirm"),
+    ("heavy_check_mark", "confirm"),
+    ("negative_squared_cross_mark", "wrong_cause"),
+    ("eyes", "missing_evidence"),
+    ("bulb", "improvement"),
+    ("x", "wrong_cause"),
+)
+
+
+def _choice_prefix(key: str, prefixes: tuple[tuple[str, str], ...]) -> str | None:
+    for prefix, feedback in prefixes:
+        if key == prefix or key.startswith(prefix + " ") or key.startswith(prefix + ":"):
+            return feedback
+    return None
 
 
 def _cell(text: str) -> str:
