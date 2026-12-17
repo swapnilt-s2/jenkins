@@ -18,8 +18,12 @@ GROUP = {
 class FeedbackTableTest(unittest.TestCase):
     def test_table_lists_the_instruction_and_three_choices(self) -> None:
         table = tf.feedback_table()
+        self.assertIn("There are no buttons. This is a plain message.", table)
         self.assertIn("Use one option in the table to record your triage decision", table)
-        self.assertIn("Choosing one is how you record the decision", table)
+        self.assertIn("a check mark for Confirm, an x for Wrong cause, eyes for Missing evidence", table)
+        self.assertIn("a bulb for Improvement", table)
+        self.assertIn("A reply or reaction only records feedback.", table)
+        self.assertIn("It never files a ticket or changes a test.", table)
         self.assertIn("| Choice | What it means | How to respond |", table)
         self.assertIn("| Confirm |", table)
         self.assertIn("| Wrong cause |", table)
