@@ -21,7 +21,7 @@ class FeedbackTableTest(unittest.TestCase):
         self.assertIn("Plain message. No buttons.", table)
         self.assertIn(
             "Use one table option to record your decision: "
-            "Confirm, Wrong cause, Missing evidence, or Improvement.",
+            "Confirm, Wrong cause, Missing evidence, or Suggest improvement.",
             table,
         )
         self.assertIn("Reply with that choice, or add its reaction (check mark, x, eyes, or bulb).", table)
@@ -40,7 +40,7 @@ class FeedbackTableTest(unittest.TestCase):
         self.assertIn("| Confirm |", table)
         self.assertIn("| Wrong cause |", table)
         self.assertIn("| Missing evidence |", table)
-        self.assertIn("| Improvement |", table)
+        self.assertIn("| Suggest improvement |", table)
         self.assertIn("systemic issue beyond this single failure", table)
         self.assertIn("Reply `confirm`", table)
         self.assertIn("Reply `wrong cause`", table)
@@ -81,7 +81,7 @@ class FeedbackTableTest(unittest.TestCase):
             lines = [json.loads(line) for line in log_path.read_text().splitlines()]
             self.assertEqual([line["feedback"] for line in lines], ["wrong_cause", "confirm"])
             suggestion = tf.record_feedback(
-                "improvement: share the chat-toggle check across these cases",
+                "suggest improvement: share the chat-toggle check across these cases",
                 log_path,
                 kind="reply",
                 **GROUP,

@@ -32,16 +32,16 @@ CHOICES: tuple[tuple[str, str, str, str], ...] = (
     ),
     (
         "improvement",
-        "Improvement",
+        "Suggest improvement",
         "A systemic issue beyond this single failure.",
-        "Reply `improvement` plus the suggestion, or react with :bulb:",
+        "Reply `suggest improvement` plus the suggestion, or react with :bulb:",
     ),
 )
 
 PROMPT = (
     "Plain message. No buttons. "
     "Use one table option to record your decision: "
-    "Confirm, Wrong cause, Missing evidence, or Improvement. "
+    "Confirm, Wrong cause, Missing evidence, or Suggest improvement. "
     "Reply with that choice, or add its reaction (check mark, x, eyes, or bulb). "
     "A reply or reaction only records feedback. "
     "It never files a ticket or changes a test."
@@ -135,6 +135,7 @@ def _parse(response: str, kind: str) -> str:
 
 
 _REPLY_PREFIXES = (
+    ("suggest improvement", "improvement"),
     ("improvement suggestion", "improvement"),
     ("improvement", "improvement"),
     ("missing evidence", "missing_evidence"),
