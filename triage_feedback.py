@@ -30,11 +30,17 @@ CHOICES: tuple[tuple[str, str, str, str], ...] = (
         "The diagnosis lacked proof.",
         "Reply `missing evidence`, or react with :eyes:",
     ),
+    (
+        "improvement",
+        "Improvement",
+        "A systemic issue beyond this single failure.",
+        "Reply `improvement` plus the suggestion, or react with :bulb:",
+    ),
 )
 
 PROMPT = (
     "Use one option in the table to record your triage decision: "
-    "Confirm, Wrong cause, or Missing evidence. "
+    "Confirm, Wrong cause, Missing evidence, or an improvement suggestion. "
     "Reply with that choice, or add its reaction. "
     "Choosing one is how you record the decision. "
     "It does not file a ticket or change a test. "
@@ -47,6 +53,8 @@ _REPLY_ALIASES = {
     "wrong_cause": "wrong_cause",
     "missing evidence": "missing_evidence",
     "missing_evidence": "missing_evidence",
+    "improvement": "improvement",
+    "improvement suggestion": "improvement",
 }
 
 _REACTION_ALIASES = {
@@ -55,6 +63,7 @@ _REACTION_ALIASES = {
     "x": "wrong_cause",
     "negative_squared_cross_mark": "wrong_cause",
     "eyes": "missing_evidence",
+    "bulb": "improvement",
 }
 
 
@@ -120,7 +129,10 @@ def _parse(response: str, kind: str) -> str:
         feedback = _REACTION_ALIASES.get(key)
     else:
         key = re.sub(r"\s+", " ", key).strip("`*_")
-        feedback = _REPLY_ALIASES.get(key)
+        if key.startswith("improvement ") or key.startswith("improvement:"):
+            feedback = "improvement"
+        else:
+            feedback = _REPLY_ALIASES.get(key)
     if feedback is None:
         raise ValueError(f"unknown {kind} {response!r}")
     return feedback

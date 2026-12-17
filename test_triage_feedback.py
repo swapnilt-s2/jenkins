@@ -24,6 +24,8 @@ class FeedbackTableTest(unittest.TestCase):
         self.assertIn("| Confirm |", table)
         self.assertIn("| Wrong cause |", table)
         self.assertIn("| Missing evidence |", table)
+        self.assertIn("| Improvement |", table)
+        self.assertIn("systemic issue beyond this single failure", table)
         self.assertIn("Reply `confirm`", table)
         self.assertIn("Reply `wrong cause`", table)
         self.assertIn("Reply `missing evidence`", table)
@@ -62,6 +64,15 @@ class FeedbackTableTest(unittest.TestCase):
             self.assertEqual(written, {log_path})
             lines = [json.loads(line) for line in log_path.read_text().splitlines()]
             self.assertEqual([line["feedback"] for line in lines], ["wrong_cause", "confirm"])
+            suggestion = tf.record_feedback(
+                "improvement: share the chat-toggle check across these cases",
+                log_path,
+                kind="reply",
+                **GROUP,
+            )
+            self.assertEqual(suggestion["feedback"], "improvement")
+            self.assertIsNone(suggestion["jira"])
+            self.assertFalse(suggestion["tests_changed"])
 
     def test_unknown_reply_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
