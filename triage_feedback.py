@@ -39,21 +39,17 @@ CHOICES: tuple[tuple[str, str, str, str], ...] = (
 )
 
 PROMPT = (
-    "There are no buttons. This is a plain message. "
-    "Use one option in the table to record your triage decision: "
+    "Plain message. No buttons. "
+    "Use one table option to record your decision: "
     "Confirm, Wrong cause, Missing evidence, or Improvement. "
-    "Reply with that choice, or add the matching reaction: "
-    "a check mark for Confirm, an x for Wrong cause, eyes for Missing evidence, "
-    "or a bulb for Improvement. "
-    "Choosing one is how you record the decision. "
+    "Reply with that choice, or add its reaction (check mark, x, eyes, or bulb). "
     "A reply or reaction only records feedback. "
-    "It never files a ticket or changes a test. "
-    "Triage every failure yourself before filing, fixing, quarantining, or closing."
+    "It never files a ticket or changes a test."
 )
 
 NOTE = (
     "For additional notes you can add here for each test case. "
-    "In your reply or reaction, name the test case and add any free-form note you want attached to it."
+    "Name the test case in your reply or reaction and add any free-form note."
 )
 
 _REACTION_ALIASES = {
