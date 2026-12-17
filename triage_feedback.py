@@ -32,10 +32,13 @@ CHOICES: tuple[tuple[str, str, str, str], ...] = (
     ),
 )
 
-INSTRUCTION = (
-    "Manually triage every failure before filing, fixing, quarantining, or closing. "
-    "A reply or reaction only records feedback. "
-    "It does not approve filing a ticket or changing a test."
+PROMPT = (
+    "Use one option in the table to record your triage decision: "
+    "Confirm, Wrong cause, or Missing evidence. "
+    "Reply with that choice, or add its reaction. "
+    "Choosing one is how you record the decision. "
+    "It does not file a ticket or change a test. "
+    "Triage every failure yourself before filing, fixing, quarantining, or closing."
 )
 
 _REPLY_ALIASES = {
@@ -56,13 +59,12 @@ _REACTION_ALIASES = {
 
 
 def feedback_table() -> str:
-    """Markdown table of the instruction and the three reply choices."""
+    """Direct prompt plus the three reply choices."""
     rows = [
+        PROMPT,
+        "",
         "| Choice | What it means | How to respond |",
         "| --- | --- | --- |",
-        "| Instruction | "
-        + _cell(INSTRUCTION)
-        + " | Reply in this thread, or add one reaction. |",
     ]
     for _key, label, meaning, how in CHOICES:
         rows.append(f"| {_cell(label)} | {_cell(meaning)} | {_cell(how)} |")
