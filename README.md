@@ -1,5 +1,5 @@
 # jenkins
 
-The triage reply is a markdown block plus one Block Kit actions row per group. `slack_send_message` cannot attach those rows. Post with `post_triage.py` and `SLACK_BOT_TOKEN` instead.
+The triage reply is one plain Slack message. After the write-up, a markdown table tells the person to triage manually and gives three responses: Confirm, Wrong cause, and Missing evidence. They reply in the thread or add the named reaction. That records feedback only. It does not file a ticket or change a test.
 
-Each row is Confirm (primary), Wrong cause (danger), then Missing evidence. The button value is JSON (`feedback`, `job`, `build`, `tests`, `classification`, `cause`). A click is recorded by `triage_feedback.record_click` and does not file a ticket or change a test.
+`post_triage.py --text-file writeup.md` prints that message. Send the printed text with the text-only Slack sender.
