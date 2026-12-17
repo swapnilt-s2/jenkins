@@ -42,7 +42,7 @@ PROMPT = (
     "Plain message. No buttons. "
     "Use one table option to record your decision: "
     "Confirm, Wrong cause, Missing evidence, or Suggest improvement. "
-    "Reply with that choice, or add its reaction (check mark, x, eyes, or bulb). "
+    "Reply with that choice, or add its reaction: check mark, x, eyes, or bulb. "
     "A reply or reaction only records feedback. "
     "It never files a ticket or changes a test."
 )
