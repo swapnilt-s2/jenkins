@@ -7,19 +7,21 @@ Triage only these two jobs:
 
 - If the job is not one of those two, do nothing. Do not triage, download artifacts, or reply. This includes `dev-gcp-nightly-test` and every other `qe-automations` job, even inside a multi-job message.
 - On SUCCESS, do nothing.
-- On UNSTABLE, FAILURE, or ABORTED, compare this build with the previous build of the same job before any full triage.
+- On UNSTABLE, FAILURE, or ABORTED, check whether this job has already been triaged, then compare this build with the previous build of the same job before any full triage.
 
 ### Skip when the same tests failed
-This workflow may run every day. If the same tests failed again, skip.
+This workflow may run every day. Triage a failing set at least once. After that same failed or broken set already has a triage, skip a later run only when the same tests failed again.
 
-1. Download the Allure or JUnit result list for this build and for the previous completed build of the same job (usually build N-1).
-2. Identify each failed or broken test by Allure `caseId` when it has one, otherwise by the full test name including parameters.
-3. Skip — do nothing, and do not post — only when all of these are true:
+1. Search `#jenkins-ui-tests` for a prior Trial triage of this same failure set: a Trial triage reply on an earlier build of this job whose failed or broken `caseId`s match this build. If that failure set has never been triaged, do not skip. A matching previous build with no triage reply is not enough.
+2. Download the Allure or JUnit result list for this build and for the previous completed build of the same job (usually build N-1).
+3. Identify each failed or broken test by Allure `caseId` when it has one, otherwise by the full test name including parameters.
+4. Skip — do nothing, and do not post — only when all of these are true:
+   - This same failed or broken set already has a prior Trial triage on an earlier build of this job.
    - Both builds' result lists were downloaded.
    - The set of failed or broken tests is identical.
    - The set of tests that did not execute is identical.
-4. Matching Allure totals is not enough. Example: `nomura-prod [140]` with Total 43, Passed 35, Failed 8 is skipped on the next build only if those same 8 tests failed again. If a different test failed, or a previously failing test passed, triage this build.
-5. Do not skip when the previous build is missing, its results cannot be read, or this build aborted before the same tests ran.
+5. Matching Allure totals is not enough. Example: `nomura-prod [140]` with Total 43, Passed 35, Failed 8 is skipped on the next build only if those same 8 tests were already triaged and failed again. If a different test failed, or a previously failing test passed, triage this build.
+6. Do not skip when this failure set has no prior triage, the previous build is missing, its results cannot be read, or this build aborted before the same tests ran.
 
 Skipping a repeat triage does not skip, retry, or suppress the Jenkins tests.
 
@@ -96,7 +98,7 @@ Put the primary layer in the Cause cell when it is needed to understand the row.
 ## 7. Do-not rules
 - Do not file, draft, or auto-create Jira tickets.
 - Do not post anywhere except the Jenkins notification thread for that job in #jenkins-ui-tests. Do not start a new channel message and do not also send the reply to the channel.
-- Do not silently retry, rerun, skip, or suppress Jenkins test failures, and do not mark a failure as flaky to make a build look green. Skipping a repeat triage when the same tests failed on the previous build is required.
+- Do not silently retry, rerun, skip, or suppress Jenkins test failures, and do not mark a failure as flaky to make a build look green. After a failed or broken set has already been triaged once, skipping a later repeat triage when the same tests failed on the previous build is required.
 - Do not modify tests, pipelines, or environments.
 - Do not invent data, root causes, or fixes. Say "unknown" when evidence is insufficient.
 - Do not paste secrets, tokens, or credentials from logs; redact them.

@@ -6,4 +6,4 @@ The triage reply is one plain Slack message with no buttons. The reviewer replie
 
 `automation-prompt.md` is the automation instruction text. Section 9 tells the agent to append that plain message. Paste the file into the Cursor automation. There are no buttons.
 
-The workflow triages only `qe-automations/nomura-prod` and `qe-automations/spg-noc`. On a later run, skip the triage and do not post when the same tests failed on the previous build of that job. Matching Allure totals alone is not enough.
+The workflow triages only `qe-automations/nomura-prod` and `qe-automations/spg-noc`. Triage a failing set at least once. On a later run, skip the triage and do not post only when that same failed or broken set was already triaged and the same tests failed on the previous build. Matching Allure totals alone is not enough.
